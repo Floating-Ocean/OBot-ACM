@@ -47,11 +47,11 @@ def _format_result(result: B50Result) -> str:
     ranked = result.ranked_cells()
     if ranked:
         lines.append("")
-        lines.append("Best10:")
+        lines.append("Best10 Potentials:")
         for position, cell in enumerate(ranked[:10], 1):
             constant = f"{cell.constant:.1f}" if cell.constant is not None else "?"
             clear_type = cell.clear_type or "?"
-            lines.append(f"{position:2d}. {cell.ptt:.4f} > {constant}  {clear_type}")
+            lines.append(f"{position:2d}. {constant} > {cell.ptt:.4f}  {clear_type}")
 
     if result.problems:
         lines.append("")
