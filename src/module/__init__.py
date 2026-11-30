@@ -13,6 +13,7 @@ def register_all_modules():
         "cp.peeper",
         "game.guess_interval",
         "game.guess_1a2b",
+        "game.rhythm_game",
         "game.tetris",
         "stuff.color",
         "stuff.git_cmd",

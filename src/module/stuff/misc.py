@@ -10,8 +10,8 @@ from src.core.bot.message import RobotMessage
 from src.core.constants import Constants
 from src.core.lib.huo_zi_yin_shua import HuoZiYinShua
 from src.core.util.img_transform import ImgSymmetric, apply_transform
-from src.core.util.tools import png2jpg, get_simple_qrcode, check_intersect, get_today_timestamp_range, fetch_url_json, \
-    check_is_int
+from src.core.util.tools import png2jpg, get_simple_qrcode, check_intersect, \
+    get_today_timestamp_range, check_is_int, fetch_url_json
 from src.core.util.output_cache import get_cached_prefix
 from src.data.data_dazs import get_dazs_resource
 from src.module.stuff.mc import reply_mc_sleep
@@ -213,26 +213,6 @@ def reply_hitokoto(message: RobotMessage):
     where = data['from']
     author = data['from_who'] if data['from_who'] else ""
     message.reply(f"[Hitokoto]\n{content}\nBy {author}「{where}」", modal_words=False)
-
-
-@command(tokens=["arcapk", "616sb", "guymygo"])
-def reply_arcapk(message: RobotMessage):
-    """神秘小功能"""
-    data = fetch_url_json("https://webapi.lowiro.com/webapi/serve/static/bin/arcaea/apk",
-                          method='GET', accept_codes=[200])
-    if not data['success']:
-        message.reply("[ArcAPK] 获取失败，请稍后重试")
-        return
-    url = data['value']['url']
-    version = data['value']['version']
-
-    cached_prefix = get_cached_prefix('QRCode-Generator')
-    qr_img = get_simple_qrcode(url)
-    qr_img.save(f"{cached_prefix}.png")
-
-    message.reply(f"[ArcAPK] Arcaea v{version}\n\n"
-                  f"可双设备配合以扫码下载，或者粘贴下面的链接至浏览器\n\n"
-                  f"{url}", png2jpg(f"{cached_prefix}.png"), modal_words=False)
 
 
 @command(tokens=["trans", "transform", "img_transform"])

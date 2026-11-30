@@ -4,13 +4,13 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-import easyocr
 from thefuzz import process
 
 from src.core.bot.decorator import command, PermissionLevel, module
 from src.core.bot.interact import reply_fuzzy_matching
 from src.core.bot.message import RobotMessage
 from src.core.constants import Constants
+from src.core.util.ocr_text import get_ocr_reader, ocr_reader_lock
 from src.core.util.output_cache import get_cached_prefix
 from src.core.util.tools import read_image_with_opencv, base62_to_md5, md5_to_base62, png2jpg
 from src.data.data_pick_one import get_pick_one_data, get_img_parser, save_img_parser, list_img, \
@@ -20,8 +20,8 @@ from src.render.pixie.render_pick_one import PickOneRenderer, PickOnePreviewRend
 
 _MAX_COMMENT_LENGTH = 32
 
-_ocr_reader = easyocr.Reader(['en', 'ch_sim'], gpu=True, verbose=False)
-_ocr_reader_lock = threading.Lock()
+_ocr_reader = get_ocr_reader()
+_ocr_reader_lock = ocr_reader_lock
 _ocr_thread_pool = ThreadPoolExecutor(max_workers=os.cpu_count(),
                                       thread_name_prefix="OCR Worker Thread Pool")
 
