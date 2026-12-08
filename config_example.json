@@ -14,9 +14,11 @@
   },
   "modules": {
     "general": {
-      "_comment": "若不需要代理，请留空",
+      "_comment_1": "1. 若不需要代理，请留空对应项",
+      "_comment_2": "2. 可通过填写 ignore_unimpl_func 来无视特定未实现的指令",
       "http_proxy": "(Http-Proxy)",
-      "https_proxy": "(Https-Proxy)"
+      "https_proxy": "(Https-Proxy)",
+      "ignore_unimpl_func": ["<Function-Name-With-Prefix-Slash1>", "<And-More>"]
     },
     "clist": {
       "_comment": "请填写完整，示例：Apikey FloatingOcean: 1a2b3c4d5e...",

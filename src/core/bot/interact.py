@@ -28,6 +28,11 @@ def reply_command_not_found(message: RobotMessage, content: str):
     """
     回复未匹配到的 '/' 指令，并附上模糊查找得到的候选指令
     """
+    if content in Constants.modules_conf.general['ignore_unimpl_func']:
+        # 无视指定未实现的指令
+        Constants.log.info(f"[obot-act] 匹配指令 {content}，已无视")
+        return
+
     suggestions = find_similar_commands(content, limit=3,
                                         permission_level=message.user_permission_level)
     if suggestions:
