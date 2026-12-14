@@ -36,10 +36,11 @@ __modules__: dict[str, str | Callable[[], str]] = {}
 class ScheduledJobInfo:
     """定时任务的元数据"""
     func: Callable
-    cron: str                       # 标准5段cron表达式，如 "0 9 * * *"
+    cron: str                                 # 标准 5 段cron表达式，如 "0 9 * * *"
     module_name: str = ""
     message_type: MessageType | None = None   # None = 纯定时任务，不传递 message
     target: str | None = None                 # 消息目标 ID，纯定时任务时为 None
+    block_message_queue: bool = False         # 是否在执行时阻塞对应模块消息（对多线程消息无效）
 
 
 __scheduled_jobs__: dict[str, list[ScheduledJobInfo]] = {}
@@ -180,7 +181,7 @@ def parse_uuid(uuid: str) -> tuple[MessageType, str]:
                      f"and non-empty id")
 
 
-def scheduled(cron: str, targets: list[str], no_target: bool = False):
+def scheduled(cron: str, targets: list[str], no_target: bool = False, block_message_queue: bool = False):
     """
         注册一条定时主动消息任务。
 
@@ -192,6 +193,7 @@ def scheduled(cron: str, targets: list[str], no_target: bool = False):
                         group_{group_openid} -> 群聊消息
                         c2c_{openid}         -> 私聊消息
         :param no_target: 可选，为 True 时设定为纯定时任务，方法将不传递 message 参数
+        :param block_message_queue: 可选，为 True 时会在执行时阻塞对应模块消息（对多线程消息无效）
     """
 
     def decorator(func):
@@ -201,14 +203,16 @@ def scheduled(cron: str, targets: list[str], no_target: bool = False):
         if no_target:
             # 纯定时任务，不传递 message 参数
             __scheduled_jobs__[module_name].append(
-                ScheduledJobInfo(func=func, cron=cron, module_name=module_name))
+                ScheduledJobInfo(func=func, cron=cron, module_name=module_name,
+                                 block_message_queue=block_message_queue))
         else:
             for uuid in targets:
                 message_type, target_id = parse_uuid(uuid)
                 __scheduled_jobs__[module_name].append(
                     ScheduledJobInfo(func=func, cron=cron,
                                      message_type=message_type, target=target_id,
-                                     module_name=module_name))
+                                     module_name=module_name,
+                                     block_message_queue=block_message_queue))
         return func
 
     return decorator

@@ -20,7 +20,10 @@ _query_queue: dict[str, queue.Queue] = {}
 _count_queue: dict[str, queue.Queue] = {}
 _work_thread_life: dict[str, int] = {"default.manual": -1}
 
+_block_queue: dict[str, bool] = {}
+
 _terminate_lock = threading.Lock()
+_block_lock = threading.Lock()
 
 _TERMINATE_SIGNAL = False
 _MAINTAINING_SIGNAL = False
@@ -160,6 +163,10 @@ def _enqueue(message: RobotMessage, message_id: MessageID, notify_queue: bool = 
     _count_queue[worker_id].put(1)
     if notify_queue:
         size = _count_queue[worker_id].qsize()
+        with _block_lock:
+            # 有阻塞通知用户，阻塞原因对用户透明
+            if worker_id in _block_queue and _block_queue[worker_id]:
+                size += 1
         if size > 1:
             message.reply(f"已加入处理队列，前方还有 {size - 1} 个请求")
     _query_queue[worker_id].put((message, message_id))
@@ -267,9 +274,20 @@ def clear_message_queue():
                 break
 
 
-def _make_scheduled_wrapper(func: Callable, message_type: MessageType | None,
-                            target: str | None, api, loop):
+def _make_scheduled_wrapper(module_name: str, func: Callable, message_type: MessageType | None,
+                            target: str | None, block_message_queue: bool, api, loop):
     """为定时任务创建闭包，message_type 为 None 时作为纯定时任务（无 message 参数）"""
+
+    def wrap_block(target_func: Callable):
+        def wrapper_func():
+            if block_message_queue:
+                with _block_lock:
+                    _block_queue[module_name] = True
+            target_func()
+            if block_message_queue:
+                with _block_lock:
+                    _block_queue[module_name] = False
+        return wrapper_func
 
     if message_type is None:
         def wrapper_empty():
@@ -279,7 +297,7 @@ def _make_scheduled_wrapper(func: Callable, message_type: MessageType | None,
                 Constants.log.warning(f"[obot-sched] 定时任务 {func.__name__} 执行失败")
                 Constants.log.exception(f"[obot-sched] {e}")
 
-        return wrapper_empty
+        return wrap_block(wrapper_empty)
 
     setup_map = {
         MessageType.GUILD: lambda rm: rm.setup_active_guild_message(loop, target),
@@ -289,15 +307,15 @@ def _make_scheduled_wrapper(func: Callable, message_type: MessageType | None,
     }
 
     def wrapper():
-        packed_message = RobotMessage(api)
-        setup_map[message_type](packed_message)
+        message = RobotMessage(api)
+        setup_map[message_type](message)
         try:
-            func(packed_message)
+            func(message)
         except Exception as e:
             Constants.log.warning(f"[obot-sched] 定时任务 {func.__name__} 执行失败")
             Constants.log.exception(f"[obot-sched] {e}")
 
-    return wrapper
+    return wrap_block(wrapper)
 
 
 def activate_scheduled_jobs(api, loop, scheduler) -> int:
@@ -315,7 +333,9 @@ def activate_scheduled_jobs(api, loop, scheduler) -> int:
     for module_name, jobs in __scheduled_jobs__.items():
         for job in jobs:
             wrapper = _make_scheduled_wrapper(
-                job.func, job.message_type, job.target, api, loop)
+                module_name, job.func, job.message_type, job.target,
+                job.block_message_queue, api, loop
+            )
             trigger = CronTrigger.from_crontab(job.cron)
             job_id = f"sched.{module_name}.{job.func.__name__}.{job.target or 'task'}"
             scheduler.add_job(wrapper, trigger=trigger, id=job_id,
@@ -343,6 +363,12 @@ def queue_up_handler(worker_id: str):
         if is_terminate:
             # 机器人重启时的强制退出
             break
+
+        with _block_lock:
+            is_block = worker_id in _block_queue and _block_queue[worker_id]
+        if is_block:
+            time.sleep(1)
+            continue
 
         try:
             queued_message: tuple[RobotMessage, MessageID] = (
