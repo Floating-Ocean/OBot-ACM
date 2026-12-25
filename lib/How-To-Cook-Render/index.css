@@ -1,42 +1,43 @@
 @font-face {
-    font-family: 'OPPOSans-L';
-    src: url('OPPOSans-L.ttf') format('truetype'); /* Light */
+    font-family: 'Na1coSans';
+    src: url('${font_light}') format('truetype'); /* Light */
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Na1coSans';
+    src: url('${font_regular}') format('truetype'); /* Regular */
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Na1coSans';
+    src: url('${font_medium}') format('truetype'); /* Medium */
     font-weight: 500;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'OPPOSans-R';
-    src: url('OPPOSans-R.ttf') format('truetype'); /* Regular */
-    font-weight: 500;
+    font-family: 'Na1coSans';
+    src: url('${font_bold}') format('truetype'); /* Bold */
+    font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'OPPOSans-M';
-    src: url('OPPOSans-M.ttf') format('truetype'); /* Medium */
-    font-weight: 500;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'OPPOSans-B';
-    src: url('OPPOSans-B.ttf') format('truetype'); /* Bold */
-    font-weight: 500;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'OPPOSans-H';
-    src: url('OPPOSans-H.ttf') format('truetype'); /* Heavy */
-    font-weight: 500;
+    font-family: 'Na1coSans';
+    src: url('${font_heavy}') format('truetype'); /* Heavy */
+    font-weight: 900;
     font-style: normal;
 }
 
 body {
     background: black;
     padding: 32px;
-    font-family: 'OPPOSans-M', sans-serif;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 500;
     font-size: 32px;
     line-height: 1.6;
     font-synthesis: none;
@@ -56,8 +57,8 @@ body {
 }
 
 h1 {
-    font-family: 'OPPOSans-H', sans-serif;
-    font-weight: 500;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 900;
     font-size: 96px;
     line-height: 1.4;
     margin: 0 0 16px 0;
@@ -65,14 +66,14 @@ h1 {
 }
 
 h2 {
-    font-family: 'OPPOSans-B', sans-serif;
-    font-weight: 500;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 700;
     font-size: 64px;
 }
 
 h3 {
-    font-family: 'OPPOSans-B', sans-serif;
-    font-weight: 500;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 700;
     font-size: 48px;
 }
 
@@ -96,8 +97,8 @@ ol, ul {
 }
 
 b, strong {
-    font-family: 'OPPOSans-B', sans-serif;
-    font-weight: 500;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 700;
 }
 
 .tip-container, .copyright-container {
@@ -114,8 +115,8 @@ b, strong {
 }
 
 .tip-name, .tool-name {
-    font-family: 'OPPOSans-H', sans-serif;
-    font-weight: 500;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 900;
     font-size: 36px;
     color: rgba(0, 0, 0, 0.8157);
     margin: 0;
@@ -123,7 +124,7 @@ b, strong {
 }
 
 .tip-detail {
-    font-family: 'OPPOSans-R', sans-serif;
+    font-family: 'Na1coSans', sans-serif;
     font-weight: 500;
     font-size: 28px;
     color: rgba(0, 0, 0, 0.8157);
@@ -131,16 +132,16 @@ b, strong {
 }
 
 .tool-version {
-    font-family: 'OPPOSans-B', sans-serif;
-    font-weight: 500;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 700;
     font-size: 20px;
     color: rgba(0, 0, 0, 0.8157);
     margin: 0;
 }
 
 .generation-info {
-    font-family: 'OPPOSans-R', sans-serif;
-    font-weight: 500;
+    font-family: 'Na1coSans', sans-serif;
+    font-weight: 700;
     font-size: 20px;
     color: rgba(0, 0, 0, 0.5333);
     margin: 0;

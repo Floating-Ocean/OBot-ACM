@@ -1,13 +1,20 @@
 import os
 from datetime import datetime
+from pathlib import Path
 
-from easy_pixie import pick_gradient_color, GradientColor, darken_color, hex_to_color, color_to_hex
+from easy_pixie import pick_gradient_color, GradientColor, darken_color, hex_to_color, color_to_hex, \
+    get_default_font_path
 
 from src.core.constants import Constants
 from src.render.html.markdown import render_md_html
 
 _render_lib_path = Constants.modules_conf.get_lib_path("How-To-Cook-Render")
 _css_path = os.path.join(_render_lib_path, "index.css")
+
+
+def _get_default_font_url(font_weight: str) -> str:
+    """获取 easy-pixie 内置字体的 file:// URI，供 CSS 模板使用。"""
+    return Path(get_default_font_path(font_weight)).as_uri()
 
 
 def _format_gradient_color(gradient: GradientColor) -> str:
@@ -40,4 +47,9 @@ def render_how_to_cook(how_to_cook_version: str, dish_path: str, output_path: st
         """
     render_md_html(dish_path, _css_path, output_path, extra_body,
                    color_stops=_format_gradient_color(gradient_color),
-                   accent_dark_color=color_to_hex(accent_dark_color, include_alpha=False))
+                   accent_dark_color=color_to_hex(accent_dark_color, include_alpha=False),
+                   font_light=_get_default_font_url("L"),
+                   font_regular=_get_default_font_url("R"),
+                   font_medium=_get_default_font_url("M"),
+                   font_bold=_get_default_font_url("B"),
+                   font_heavy=_get_default_font_url("H"))

@@ -101,7 +101,7 @@ class _TitleSection(RenderableSection):
 
         # 不支持 letter_spacing 而手动加空格的无奈之举
         self.str_subtitle = StyledString(
-            ' '.join("Integrated Bot for Competitive Programming and More"), 'H', 23,
+            ' '.join("Integrated Bot for Competitive Programming and More"), 'H', 24,
             max_width=1032
         )
 
