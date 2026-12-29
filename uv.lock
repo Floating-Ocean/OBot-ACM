@@ -489,14 +489,14 @@ nvtx = [
 
 [[package]]
 name = "easy-pixie"
-version = "0.0.12"
+version = "0.0.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pixie-python" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6e/5c/7ce6aa8b7deab0c749d5a4e438364dbde9cd2cfa3d1bd826ea59c8fcc6bc/easy_pixie-0.0.12.tar.gz", hash = "sha256:a37cc343e646666ace5195de093c29121778fbdfaef29edc4d20d270afef38b9", size = 31760610, upload-time = "2026-12-25T12:51:18.651Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/a3/97ba69fad606948942eb2fef15eee21691bf3efd2937f5fee81b2f740bc1/easy_pixie-0.0.13.tar.gz", hash = "sha256:22d4eede034a76608ae71a8fe1851121a9693b610e8f52e61f42bd8908ecae8f", size = 31637072, upload-time = "2026-12-29T05:39:00.373Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/9e/9ea999160fbbfba946cbde75895f2a8ad56ea10c6a85de4872a074f30c56/easy_pixie-0.0.12-py3-none-any.whl", hash = "sha256:75269b2be968bd4f9339d249959f1ddbf3cd9c8f4d604629d61f285c0b2b2ba7", size = 31756865, upload-time = "2026-12-25T12:51:15.648Z" },
+    { url = "https://files.pythonhosted.org/packages/94/a6/9865c08b05558cf12e9b46372602e3ed621b4603123df75e0d89e10737da/easy_pixie-0.0.13-py3-none-any.whl", hash = "sha256:99cded0032892c66265dd8a559837b519f65582e1ea75965a8bf2b96c45df29a", size = 31631168, upload-time = "2026-12-29T05:38:57.926Z" },
 ]
 
 [[package]]
@@ -1404,7 +1404,7 @@ requires-dist = [
     { name = "apscheduler", specifier = ">=3.11.4" },
     { name = "av", specifier = ">=18.1.0" },
     { name = "botpy", git = "https://github.com/Floating-Ocean/botpy.git?rev=0da47586e9ac81a2a82cd5d3729221b5f148f734" },
-    { name = "easy-pixie", specifier = ">=0.0.12" },
+    { name = "easy-pixie", specifier = ">=0.0.13" },
     { name = "easyocr", specifier = ">=1.7.2" },
     { name = "gitpython", specifier = ">=3.2.1" },
     { name = "imgkit", specifier = ">=1.2.3" },

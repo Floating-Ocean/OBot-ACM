@@ -196,7 +196,7 @@ class _RatingSection(RenderableSection):
         self._pill_color = change_alpha(accent, alpha=48)
 
         self.str_label = StyledString(
-            "比赛 Rating", 'M', 30, font_color=_MUTED_COLOR, padding_bottom=10
+            "比赛 Rating", 'M', 30, font_color=_MUTED_COLOR, padding_bottom=16
         )
         self.str_rank = _fit_styled_string(info.rank, 'H', _RANK_SIZE, _RANK_MIN_SIZE,
                                            _CONTENT_WIDTH // 2, font_color=darken_color(accent, 0.5))
@@ -224,7 +224,7 @@ class _RatingSection(RenderableSection):
 
     def get_height(self):
         return (max(self._left_height, self._right_offset + self._right_height)
-                + _BAND_PADDING * 2 - 20)
+                + _BAND_PADDING * 2 - 32)
 
     def render(self, img: pixie.Image, x: int, y: int) -> int:
         height = self.get_height()
@@ -241,7 +241,7 @@ class _RatingSection(RenderableSection):
                        self._pill_color, self._pill_height // 2)
         draw_text(img, self.str_rank,
                   pill_x + (self._pill_width - self._rank_text_width) // 2,
-                  current_y + 14)
+                  current_y + 15)
         current_y += self._pill_height + 22
         if self.str_note.content:
             draw_text(img, self.str_note, right - self._note_text_width, current_y)

@@ -7,7 +7,7 @@ dependencies = [
     "apscheduler>=3.11.4",
     "av>=18.1.0",
     "botpy",
-    "easy-pixie>=0.0.12",
+    "easy-pixie>=0.0.13",
     "easyocr>=1.7.2",
     "gitpython>=3.2.1",
     "imgkit>=1.2.3",
