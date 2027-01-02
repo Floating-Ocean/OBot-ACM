@@ -10,6 +10,7 @@ from src.core.bot.message import RobotMessage
 from src.core.constants import Constants, HelpStrList
 from src.core.util.tools import check_is_int, get_simple_qrcode, png2jpg, format_int_delta
 from src.core.util.output_cache import get_cached_prefix
+from src.data.data_cf_magic import set_magic_rank
 from src.data.data_duel_cf import CFUser, get_binding, establish_binding, accept_binding, settle_duel, unbind
 from src.data.model.binding import BindStatus
 from src.platform.online.codeforces import Codeforces, ProbInfo
@@ -464,6 +465,31 @@ def reply_cf_request(message: RobotMessage):
 
         elif func == "unbind":
             start_unbinding(message)
+
+        elif func == "magic":
+            if len(content) < 3:
+                message.reply("请输入正确的指令格式，如\"/cf magic master\"",
+                              modal_words=False)
+                return
+
+            rank = Codeforces.normalize_rank_name(' '.join(content[2:]))
+            if rank is None:
+                valid_ranks = ', '.join(name.title() for name in Codeforces.rank_abbr)
+                message.reply(f"无效的段位，可选段位：{valid_ranks}",
+                              modal_words=False)
+                return
+
+            user = get_binding(message.author_id)
+            if user.bind_status != BindStatus.BOUND:
+                message.reply("你还没有绑定账号，请使用 /cf bind [handle] 进行绑定")
+                return
+
+            if not set_magic_rank(user.handle, rank):
+                message.reply("你来的真早！\n当前 Codeforces Magic 功能尚未开放使用，12.24-1.15 再来吧",
+                              modal_words=False)
+                return
+
+            message.reply(f"麻利麻利哄，你的 Codeforces 段位已设置为 [{rank}]，仅在 OBot 上有效")
 
         elif func == "duel":
             user_id = message.author_id

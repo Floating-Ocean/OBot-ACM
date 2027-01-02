@@ -11,6 +11,7 @@ from src.core.lib.cf_rating_calc import PredictResult, Contestant, predict
 from src.core.util.tools import fetch_url_json, format_timestamp, get_week_start_timestamp, \
     get_today_start_timestamp, format_timestamp_diff, format_seconds, format_int_delta, \
     decode_range, check_intersect, get_today_timestamp_range
+from src.data.data_cf_magic import get_magic_rank
 from src.platform.model import CompetitivePlatform, Contest, UserLastContest
 from src.render.pixie.render_user_card import UserCardInfo, UserCardRenderer, UserCardSection
 
@@ -113,6 +114,21 @@ class Codeforces(CompetitivePlatform):
     @classmethod
     def _format_rank_alias(cls, rating: int) -> str:
         return next((rk for (l, r), rk in cls.rated_rks.items() if l <= rating < r), 'N')
+
+    @classmethod
+    def _format_rank_alias_by_name(cls, rank_name: str) -> str:
+        return cls.rank_abbr.get(rank_name.lower(), 'N')
+
+    @classmethod
+    def normalize_rank_name(cls, rank: str) -> str | None:
+        """将段位全名或缩写规范化为展示用段位名"""
+        rank = ' '.join(rank.lower().split())
+        if rank in cls.rank_abbr:
+            return rank.title()
+        for name, abbr in cls.rank_abbr.items():
+            if rank == abbr.lower():
+                return name.title()
+        return None
 
     @classmethod
     def _format_rank_delta(cls, old_rating: int, delta: int) -> str:
@@ -479,7 +495,11 @@ class Codeforces(CompetitivePlatform):
         if not info or len(info) == 0:
             return None
         info = info[-1]
-        rank_alias = cls._format_rank_alias(info['rating'])
+        magic_rank = get_magic_rank(info['handle'])
+        if magic_rank:
+            rank_alias = cls._format_rank_alias_by_name(magic_rank)
+        else:
+            rank_alias = cls._format_rank_alias(info['rating'])
         return f"{info['rating']} {rank_alias}"
 
     @classmethod
@@ -522,7 +542,12 @@ class Codeforces(CompetitivePlatform):
             rating = info['rating']
             rank = info['rank'].title()
 
-        rank_alias = cls._format_rank_alias(rating)
+        magic_rank = get_magic_rank(user_handle)
+        if magic_rank:
+            rank = magic_rank
+            rank_alias = cls._format_rank_alias_by_name(magic_rank)
+        else:
+            rank_alias = cls._format_rank_alias(rating)
 
         timeline = []
         if 'registrationTimeSeconds' in info:
